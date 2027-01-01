@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>מעקב סולארי: צפייה במערכת</title>
+<style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f3f8f7;color:#12302f;line-height:1.6}main{max-width:440px;margin:0 auto;padding:40px 20px;text-align:center}img{width:96px;height:96px;border-radius:22px}h1{font-size:1.6rem;margin:18px 0 6px}a.btn{display:block;margin:14px 0;padding:15px;border-radius:16px;font-weight:700;text-decoration:none;background:#0e7c7b;color:#fff}a.btn.quiet{background:#e1edec;color:#12302f}p{margin:8px 0}.ar{margin-top:28px;border-top:1px solid #dce8e7;padding-top:18px}[hidden]{display:none!important}@media(prefers-color-scheme:dark){body{background:#0b1a1a;color:#e6f3f2}a.btn{background:#1e8582}a.btn.quiet{background:#1f3a38;color:#e6f3f2}.ar{border-color:#21403e}}</style></head>
+<body><main>
+<img src="../img/solar-icon.png" alt="">
+<div id="ok" hidden>
+<h1>שיתפו איתכם מערכת סולארית</h1>
+<p>לצפייה בלבד, באפליקציה מעקב סולארי לאנדרואיד.</p>
+<a class="btn" id="open" href="#">פתיחה באפליקציה</a>
+<a class="btn quiet" href="https://play.google.com/store/apps/details?id=com.kw2019ltd.solar" rel="noreferrer">אין לי את האפליקציה</a>
+<p>אחרי ההתקנה חוזרים לקישור שקיבלתם ולוחצים שוב על "פתיחה באפליקציה".</p>
+<div class="ar" lang="ar"><p><b>شاركوا معكم منظومة شمسية للمشاهدة فقط.</b></p><p>اضغطوا على الزر الأول لفتحها في التطبيق. بعد التثبيت ارجعوا إلى الرابط واضغطوا عليه مرة أخرى.</p></div>
+</div>
+<div id="bad" hidden><h1>הקישור לא שלם</h1><p>בקשו שישלחו לכם אותו שוב.</p><p lang="ar">الرابط غير كامل. اطلبوا إرساله مرة أخرى.</p></div>
+<noscript><p>צריך להפעיל JavaScript כדי לפתוח את הקישור.</p></noscript>
+</main>
+<script>
+// The part after # holds the key. It stays in this browser: it is not sent to any site, and this page sends nothing.
+var m = /^#(1\.[\w-]{20,100}\.[\w-]{43})$/.exec(location.hash);
+document.getElementById(m ? 'ok' : 'bad').hidden = false;
+if (m) document.getElementById('open').href = 'solar://view?d=' + m[1];
+</script>
+</body></html>
